@@ -77,3 +77,8 @@ curl -H "Accept: application/xml" http://localhost:8080/api/v1/stations/ST-001/m
 ```xml
 <measurement><stationId>ST-001</stationId><timestamp>2026-12-04T14:47:16Z</timestamp><waterLevel>239.9</waterLevel><flowRate>588.3</flowRate><rainfall>4.0</rainfall><temperature>11.2</temperature><batteryLevel>96</batteryLevel><status>ONLINE</status><warningLevel>NORMAL</warningLevel></measurement>
 ```
+##Screenshots-Darstellung (JSON,XML)
+Beispiel: JSON-Wien-Reichsbrücke(Donau)
+<img width="945" height="554" alt="grafik" src="https://github.com/user-attachments/assets/4816dfce-bab5-45c6-b937-dcbf82341b6e" />
+Beispiel: XML-Linz(Donau)
+<img width="945" height="527" alt="grafik" src="https://github.com/user-attachments/assets/ec890957-ebd0-4ecd-b2f8-4ed97fc0106a" />
