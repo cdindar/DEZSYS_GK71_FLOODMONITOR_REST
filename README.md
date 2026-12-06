@@ -1,78 +1,79 @@
-# Flood Monitor REST API – Starter Project
+# Flood Monitor REST
 
-## Learning Objectives
+Spring-Boot-Anwendung, die Messwerte von Hochwasser-Messstationen simuliert und über eine REST-Schnittstelle als JSON oder XML bereitstellt. Ein Webclient zeigt die Daten an.
 
-In this exercise you will learn how to:
+## Starten
 
-1. Set up a basic **Spring Boot** REST application using **Gradle**.
-2. Create a **model class** (POJO) and understand JSON serialization.
-3. Build a **REST controller** and expose a `GET` endpoint.
-4. Test your REST API using a browser or a tool like **Postman** or **curl**.
-
----
-
-## Project Structure
-
-```
-src/main/java/com/example/floodmonitor/
-├── FloodMonitorApplication.java   ← Entry point
-├── model/
-│   └── Station.java               ← Data model (POJO)
-└── controller/
-    └── StationController.java     ← REST controller
+```powershell
+.\gradlew.bat bootRun
 ```
 
----
+- Webclient: http://localhost:8080/
+- Swagger UI: http://localhost:8080/swagger-ui/index.html
 
-## Running the Application
+Konfiguration in `application.properties`: `simulation.interval=10000` (ms), `simulation.enabled=true`
 
-### Prerequisites
-- Java 17 or higher
-- No additional installation required (Gradle Wrapper included)
+## Architektur
 
-### Start the application
-```bash
-./gradlew bootRun
+- **model** – Station, Location, Measurement, WarningLevel, StationStatus, Alert, Statistics
+- **repository** – speichert Stationen und Messungen im Arbeitsspeicher
+- **service** – Logik, Simulation, Warnstufenberechnung
+- **controller** – REST-Endpunkte
+- **exception** – zentrale Fehlerbehandlung
+- **static** – Webclient (HTML, CSS, jQuery)
+
+## Datenmodell
+
+- **Station:** id, name, river, location (latitude, longitude), normalWaterLevel, warningWaterLevel, criticalWaterLevel, isActive, status
+- **Measurement:** stationId, timestamp, waterLevel, flowRate, rainfall, temperature, batteryLevel, status, warningLevel
+
+Stationen: ST-001 Wien (Donau), ST-002 Linz (Donau), ST-003 Salzburg (Salzach), ST-004 Innsbruck (Inn, inaktiv)
+
+## Simulationsregeln
+
+- Jede neue Messung baut auf der vorherigen auf.
+- Regen über 5 mm/h erhöht den Wasserstand, darunter sinkt er langsam Richtung Normalwert.
+- Durchflussmenge ≈ Wasserstand × 2,5.
+- Wasserstand nie negativ, Akku zwischen 0 und 100 %.
+- Akku unter 10 % → MAINTENANCE, danach Akku getauscht → ONLINE.
+- Inaktive Stationen bekommen keine Messungen.
+
+## Warnstufe
+
+| Bedingung | Warnstufe |
+|---|---|
+| Wasserstand < Warnwert | NORMAL |
+| Wasserstand ≥ Warnwert | WARNING |
+| Wasserstand ≥ kritischer Wert | CRITICAL |
+| keine Messung | UNKNOWN |
+
+## Endpunkte
+
+| Endpunkt | Filter |
+|---|---|
+| `GET /api/v1/stations` | river, isActive, warningLevel |
+| `GET /api/v1/stations/{id}` | |
+| `GET /api/v1/stations/{id}/measurements/latest` | |
+| `GET /api/v1/stations/{id}/measurements` | from, to, limit, warningLevel |
+| `GET /api/v1/stations/{id}/statistics` | from, to |
+| `GET /api/v1/alerts` | warningLevel, river |
+
+Format über den `Accept`-Header: `application/json` (Standard) oder `application/xml`. Andere Formate → 406.
+
+## Beispiele
+
+```
+curl -H "Accept: application/json" http://localhost:8080/api/v1/stations/ST-001/measurements/latest
 ```
 
-The server starts on **http://localhost:8080**.
-
-### Test the endpoint
-Open your browser or use curl:
-```bash
-curl http://localhost:8080/api/v1/stations
-```
-
-Expected response (JSON array of stations):
 ```json
-[
-  {
-    "id": "1",
-    "stationName": "Station Vienna",
-    "timestamp": "2024-01-15T10:00:00",
-    "waterLevel": 2.35,
-    "waterTemperature": 8.5,
-    "unit": "m"
-  },
-  ...
-]
+{"stationId":"ST-001","timestamp":"2026-12-04T14:47:16Z","waterLevel":239.9,"flowRate":588.3,"rainfall":4.0,"temperature":11.2,"batteryLevel":96,"status":"ONLINE","warningLevel":"NORMAL"}
 ```
 
----
+```
+curl -H "Accept: application/xml" http://localhost:8080/api/v1/stations/ST-001/measurements/latest
+```
 
-## Next Tasks
-
-### Tasks 1
-- [ ] Run the application and verify the `/api/v1/stations` endpoint works.
-- [ ] Add a new field `waterFlow` (double) to the `Station` model. Verify the new field appears in the JSON response.
-- [ ] Add a new endpoint `GET /api/v1/stations/{id}` that returns a single station by its ID.
-
-### Tasks 2
-- [ ] Add a `GET /api/v1/stations/count` endpoint that returns the number of stations as a plain integer.
-- [ ] Return an appropriate HTTP status code (`404 Not Found`) when a station with the given ID does not exist.
-- [ ] Add a `POST /api/v1/stations` endpoint that accepts a JSON body and adds a new station to the (in-memory) list.
-
-### Tasks 3
-- [ ] Add XML support: return XML instead of JSON when the client sends `Accept: application/xml`.
-- [ ] Integrate **Springdoc OpenAPI** (Swagger UI) to document your API.
-
+```xml
+<measurement><stationId>ST-001</stationId><timestamp>2026-12-04T14:47:16Z</timestamp><waterLevel>239.9</waterLevel><flowRate>588.3</flowRate><rainfall>4.0</rainfall><temperature>11.2</temperature><batteryLevel>96</batteryLevel><status>ONLINE</status><warningLevel>NORMAL</warningLevel></measurement>
+```
