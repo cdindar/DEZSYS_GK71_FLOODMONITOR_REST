@@ -86,3 +86,10 @@ curl -H "Accept: application/xml" http://localhost:8080/api/v1/stations/ST-001/m
 **XML – Linz (Donau)**
 
 <img width="945" height="527" alt="Webclient mit XML" src="https://github.com/user-attachments/assets/ec890957-ebd0-4ecd-b2f8-4ed97fc0106a" />
+
+**(Hier auch z.B. ein Screeenshot mir dem Zustand "CRITICAL"**
+
+<img width="1862" height="963" alt="grafik" src="https://github.com/user-attachments/assets/eaf4c4cf-c08f-4580-89a5-c371ce9cf665" />
+
+## DOKU
+[Fragestellungen und Reflexion](docs/Fragestellungen-Reflexion.pdf)
