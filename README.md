@@ -91,5 +91,15 @@ curl -H "Accept: application/xml" http://localhost:8080/api/v1/stations/ST-001/m
 
 <img width="1862" height="963" alt="grafik" src="https://github.com/user-attachments/assets/eaf4c4cf-c08f-4580-89a5-c371ce9cf665" />
 
+<img width="1917" height="907" alt="grafik" src="https://github.com/user-attachments/assets/877aee0f-7dbb-46a8-9692-e64eded2e832" />
+
+<img width="1450" height="151" alt="grafik" src="https://github.com/user-attachments/assets/e6582628-e107-4e17-9139-eae351675138" />
+
+<img width="1456" height="213" alt="grafik" src="https://github.com/user-attachments/assets/3b8ba139-f59c-43c6-a3a8-662c24b86f3e" />
+
+<img width="1440" height="217" alt="grafik" src="https://github.com/user-attachments/assets/f813c75a-ef84-4842-83a9-7cb4cf0133f2" />
+
+<img width="1917" height="382" alt="grafik" src="https://github.com/user-attachments/assets/44d9caf3-097e-4bf1-8c45-5a433c5ea215" />
+
 ## DOKU
 [Fragestellungen und Reflexion](docs/Fragestellungen-Reflexion.pdf)
